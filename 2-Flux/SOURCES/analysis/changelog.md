@@ -100,6 +100,22 @@ pg 32 (`Shotcrete Density`, `Shotcrete Target Fractions`) and pg 33 (`SE (1ppb)`
   notebook as written double-counts it). The composition reproduces `norite/inputs/composition.csv` for all 13 elements; the head densities for 1 ng/g (J2 = 7.786E12 Th-232, J11 = 7.589E12 U-238 atoms/cm^3) match the SOURCES inputs.
   P, Ti, Cr and Ni have no CIAAW abundance bounds yet (single values). No existing tab was changed. See the README section "Norite tabs".
 
+### 2026-11-26 (norite Th/U concentration decided; Fe double-count fixed in the notebook)
+
+- **Norite Th-232/U-238 concentration decided (`SE Norite (1ppb)`, rows 47-53).** Of the two sources that disagreed (the SNOLAB User's Handbook's
+  3.3 ppm Th / 1.2 ppm U, traced to the 1987 SNO-87-12 proposal -- a pre-excavation estimate; and SNOLAB-STR-2007-003's several averages), the
+  workbook now adopts SNOLAB-STR-2007-003's "Ladder Lab Concentration Levels" row: Th-232 = 5.44 ± 0.47 ppm, U-238 = 1.06 ± 0.10 ppm. That is the
+  subset of the report's 27 rock samples from the lab area `flux.tex` models (the "ladder lab," where SuperCDMS is housed), not the report's
+  "Overall" average (5.56 / 1.11, all 27 samples including Cube Hall) that had been quoted here before. It already matches the paper's Table I,
+  and is cross-checked within the 2007 report by two independent methods (Ge-detector gamma spectrometry and ICP-MS/ICP-AES) and by the
+  1991 SNO-construction-era historical Ge-detector data in the same report (Table 4: Th 4.78-6.47 ppm, U 0.99-1.49 ppm) -- none of which agree
+  with the handbook's 1987 estimate. Rows 50-51 hold the chosen ppm; rows 52-53 compute the resulting Th-232/U-238 seed atoms/cm^3
+  (`=J2*ppm*1000`, `=J11*ppm*1000`) for the norite SOURCES input regeneration (still open, see below). The norite *composition* (matrix) question
+  -- GEOROC vs. the paper's Table I vs. SNOLAB-STR-2007-003's own two rock-sample analyses -- is unrelated and still unreconciled.
+- **Fe double-counting fixed in `C-Slab-Source-and-Shielding.ipynb`** (commit `000ad45`): the notebook that originated the norite numbers had the
+  same Fe double-count bug this workbook's `Norite Density` tab already worked around (`included = 0` on the `FeO`/`Fe2O3` rows). Fixed in the
+  notebook too, with a before/after plot; see the top-level `BUGS.md` for the write-up.
+
 ## ppb and ppm: the definition used by the literature (mass fraction, not atom density)
 
 The `SE (1ppb)` tab used **1 ppb = 1e-9 atoms of the seed per atom of the matrix** (columns E-G; D2 = 1E-9 in the January file). In the
@@ -140,6 +156,8 @@ its definition of ppm was not checked in the text and should be read before the 
 
 - Re-run `U238_SE_ODE.nb` (and `U235_SE_ODE_short.nb`) in Mathematica; refresh column D of `SE (1ppb)` if wanted (the Rn-218 row is empty there).
 - Shotcrete water and hydrogen content (a core measurement, or SNOLAB): choose the f_w cases for the sensitivity run.
-- Norite: in the workbook since 2026-11-18, but the composition is the GEOROC average, and three sources of the radioactivity and composition disagree (SNOLAB User's Handbook 3.3 ppm Th / 1.2 ppm U;
-  SNOLAB-STR-2007-003 averages 5.56 / 1.11; Table I of the paper 5.44 / 1.06). Enter the CIAAW abundance intervals for P, Ti, Cr and Ni on `Norite Target Fractions`.
+- Norite: in the workbook since 2026-11-18, but the composition is the GEOROC average, and it disagrees with the norite column of Table I of the paper and with
+  SNOLAB-STR-2007-003's own two rock-sample elemental analyses; this matrix-composition discrepancy has not been reconciled. (The separate Th/U
+  *concentration* question -- handbook 3.3 ppm Th / 1.2 ppm U vs. SNOLAB-STR-2007-003's 5.56 / 1.11 vs. 5.44 / 1.06 -- was reconciled 2026-11-26, see "Changes by date" above.)
+  Enter the CIAAW abundance intervals for P, Ti, Cr and Ni on `Norite Target Fractions`.
 - The SOURCES inputs and results were built from the old values (changes 1-3 above) and must be regenerated from column C and the ng/g head densities.

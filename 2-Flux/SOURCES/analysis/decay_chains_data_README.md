@@ -36,7 +36,7 @@ Density tab -> Target Fractions tab -> (a,n) target isotopes, with abundance bou
 | 6 | `Shotcrete Target Fractions` | For each element, the (a,n) target isotopes with CIAAW abundance bounds and the middle value (fraction of atoms). |
 | 7 | `Norite Density` | Norite composition from Layne Hellman's GEOROC oxide table (orthopyroxene + plagioclase, 50:50 by volume): mass %, density 3.0 g/cm^3, number densities, atom fractions. Added 2026-11-18. |
 | 8 | `Norite Target Fractions` | The 37 (a,n) target isotopes of norite with abundance bounds and the middle value (fraction of atoms). Added 2026-11-18. |
-| 9 | `SE Norite (1ppb)` | The `SE (1ppb)` tab with the norite density and atom density: atoms/cm^3 of every chain member per 1 ppb (by mass). Added 2026-11-18. |
+| 9 | `SE Norite (1ppb)` | The `SE (1ppb)` tab with the norite density and atom density: atoms/cm^3 of every chain member per 1 ppb (by mass). Added 2026-11-18. The chosen Th-232/U-238 concentration (rows 47-53) was added 2026-11-26. |
 
 The Cu, Pb and HDPE tabs (`Cu SE (1ppb)`, `Cu Density`, `Cu Target Fractions`, `Pb Density`, `Pb Target Fractions`, `HDPE Density`,
 `HDPE Target Fractions`) were removed on 2026-11-16 because they are not needed for the n-electron scattering paper. Nothing else
@@ -67,7 +67,14 @@ Built from the norite numbers of Layne N. Hellman (`2-Flux/C-Slab-Source-and-Shi
   and J11 = 7.589E12 U-238 atoms/cm^3, the head densities of the SOURCES norite inputs. One per-atom ppb is 8.33E13 atoms/cm^3 here (kept for comparison only; use H-J).
 
 The composition is a global GEOROC norite average, not Sudbury rock, and it differs from the norite column of Table I of the paper (for example O 44.7 against 47.5 %,
-Mg 8.2 against 7.6 %, Al 7.9 against 8.8 %; Fe 8.84 against 8.83 %). The three norite sources have not been reconciled (see `changelog.md`, "Still open").
+Mg 8.2 against 7.6 %, Al 7.9 against 8.8 %; Fe 8.84 against 8.83 %). This matrix-composition discrepancy has not been reconciled (see `changelog.md`, "Still open").
+
+The norite Th/U **concentration** (seed abundance, a separate question from the matrix composition above) was reconciled 2026-11-26:
+of the two sources that disagreed (the SNOLAB User's Handbook's 3.3 ppm Th / 1.2 ppm U, and SNOLAB-STR-2007-003's several averages), the workbook now
+adopts SNOLAB-STR-2007-003's "Ladder Lab" average -- Th-232 = 5.44 ± 0.47 ppm, U-238 = 1.06 ± 0.10 ppm (rows 47-53 of `SE Norite (1ppb)`) -- since that is
+the subset of the report's rock samples from the lab area the flux model covers (the "ladder lab," where SuperCDMS is housed per `flux.tex`), and it already
+matches the paper's Table I. The handbook's value is a pre-excavation (1987) estimate, superseded by the 2007 report's direct, cross-checked, on-site
+measurement. See `changelog.md` for the full writeup.
 
 ### Decay tabs (1-3)
 
