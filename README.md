@@ -46,6 +46,7 @@ If you're using the notebooks interactively, these modules are typically importe
 - `.gitignore`: Specifies patterns for files and folders that should be excluded from version control (e.g., temporary outputs, local cache files).
 - `LICENSE`: The license under which this repository is released. (Default is MIT unless stated otherwise.)
 - `environment.yml`: A Conda environment specification file listing all dependencies needed to run the notebooks. You can recreate the environment using:
+- [`BUGS.md`](BUGS.md): A repo-wide log of bugs found in the analysis code, workbooks, and notebooks, and how (or whether) they were fixed.
 
 
 ## References
